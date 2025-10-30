@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baila, que con música la vida es mejor.</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
+        integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
+        crossorigin="anonymous"></script>
+
+    <style>
+        body {
+            background-image: url(../fondo.png);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .bt {
+            background: none;
+            color: yellow;
+            border: 2px solid rgb(255, 0, 0);
+            padding: 15px 40px;
+            font-size: 22px;
+            border-radius: 50px;
+            cursor: pointer;
+            text-shadow: 0 0 10px rgb(255, 123, 0), 0 0 20px rgb(249, 172, 78), 0 0 40px rgb(250, 212, 87);
+            box-shadow: 0 0 20px rgb(255, 119, 0), inset 0 0 10px rgb(242, 150, 45);
+            transition: all 0.3s ease;
+            font-family: 'Times New Roman';
+        }
+
+        .bt:hover {
+            background: rgb(95, 2, 119);
+            color: #00fff7;
+            box-shadow: 0 0 30px rgb(174, 0, 255), 0 0 60px rgb(204, 0, 255);
+            transform: scale(1.1);
+        }
+
+        #progreso {
+            width: 300px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            margin: 25px auto;
+            overflow: hidden;
+            box-shadow: 0 0 10px rgb(26, 35, 101), inset 0 0 5px rgb(88, 124, 231);
+        }
+
+        #barra {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #19ebbd, #3065ce, #0008ff);
+            border-radius: 5px;
+            box-shadow: 0 0 15px #840303, 0 0 30px #0015ff;
+            transition: width 0.2s linear;
+        }
+
+        .musi {
+            text-align: center;
+            margin: 10px;
+            padding: 20px;
+        }
+
+        .carrusel3d {
+            width: 500px;
+            height: 400px;
+            margin: auto;
+            perspective: 1200px;
+
+        }
+
+        .contenedor3d {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            transform-style: preserve-3d;
+            transition: transform 1s;
+        }
+
+        .contenedor3d img {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 400px;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+            transition: transform 0.5s, opacity 0.5s;
+        }
+
+        .contenedor3d img:nth-child(1) {
+            transform: rotateY(0deg) translateZ(350px);
+        }
+
+        .contenedor3d img:nth-child(1):hover {
+            transform: rotateY(0deg) translateZ(400px);
+        }
+
+        .contenedor3d img:nth-child(2) {
+            transform: rotateY(60deg) translateZ(350px);
+        }
+
+        .contenedor3d img:nth-child(2):hover {
+            transform: rotateY(60deg) translateZ(400px);
+        }
+
+        .contenedor3d img:nth-child(3) {
+            transform: rotateY(120deg) translateZ(350px);
+        }
+
+        .contenedor3d img:nth-child(3):hover {
+            transform: rotateY(120deg) translateZ(400px);
+        }
+
+        .contenedor3d img:nth-child(4) {
+            transform: rotateY(180deg) translateZ(350px);
+        }
+
+        .contenedor3d img:nth-child(4):hover {
+            transform: rotateY(180deg) translateZ(400px);
+        }
+
+        .contenedor3d img:nth-child(5) {
+            transform: rotateY(240deg) translateZ(350px);
+        }
+
+        .contenedor3d img:nth-child(5):hover {
+            transform: rotateY(240deg) translateZ(400px);
+        }
+
+        .contenedor3d img:nth-child(6) {
+            transform: rotateY(300deg) translateZ(350px);
+        }
+
+        .contenedor3d img:nth-child(6):hover {
+            transform: rotateY(300deg) translateZ(400px);
+        }
+
+        .carro {
+            margin: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        h3 {
+            color: white;
+            font-family: 'Courier New';
+        }
+
+        .letra {
+            color: yellow;
+            font-family: 'Matura MT Script Capitals';
+
+        }
+
+        h2 {
+            color: rgb(255, 0, 0);
+            text-align: center;
+            font-family: algerian;
+        }
+
+        .cg {
+            width: 100%;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .cm {
+            width: 70%;
+        }
+
+        .cp {
+            width: 80%;
+        }
+
+        .btn {
+            background: none;
+            color: rgb(255, 0, 157);
+            border: 2px solid rgba(255, 0, 0, 0.315);
+            padding: 15px 40px;
+            font-size: 22px;
+            border-radius: 50px;
+            cursor: pointer;
+            text-shadow: 0 0 10px rgb(195, 0, 255), 0 0 20px rgb(215, 78, 249), 0 0 40px rgb(233, 142, 251);
+            box-shadow: 0 0 20px rgb(255, 0, 0), inset 0 0 10px rgb(248, 69, 69);
+            transition: all 0.3s ease;
+            font-family: 'Times New Roman';
+        }
+
+        .btn:hover {
+            background: rgb(95, 2, 119);
+            color: #00fff7;
+            box-shadow: 0 0 30px rgb(174, 0, 255), 0 0 60px rgb(204, 0, 255);
+            transform: scale(1.1);
+        }
+
+        #progres {
+            width: 300px;
+            height: 10px;
+            background: rgba(57, 1, 23, 0.1);
+            border-radius: 5px;
+            margin: 25px auto;
+            overflow: hidden;
+            box-shadow: 0 0 10px rgb(26, 101, 90), inset 0 0 5px rgb(93, 240, 184);
+        }
+
+        #bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #96e771, #72ce30, #04ff00);
+            border-radius: 5px;
+            box-shadow: 0 0 15px #3d6386, 0 0 30px #0015ff;
+            transition: width 0.2s linear;
+        }
+
+        .letr {
+            color: white;
+            font-family: 'Bradley Hand ITC';
+        }
+
+        .cgs {
+            width: 100%;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .cms {
+            width: 70%;
+            background-color: rgba(255, 0, 0, 0.17);
+            padding: 10px;
+            border: rgba(255, 255, 0, 0.512) solid 2px;
+            border-radius: 30px;
+        }
+
+        .botons {
+            background-color: #e1ff004f;
+            border-radius: 20px;
+            border: rgb(255, 170, 0) solid 2px;
+            margin: 50px;
+            width: 400px;
+            height: 40px;
+            font-size: 25px;
+            color: white;
+            font-family: algerian;
+            text-shadow: 0 0 10px rgb(255, 0, 0), 0 0 20px rgb(249, 28, 28), 0 0 40px rgb(251, 54, 54);
+            box-shadow: 0 0 20px rgb(255, 0, 0), inset 0 0 10px rgb(245, 58, 58);
+            transition: all 0.3s ease;
+            border-radius: 30px;
+        }
+
+        .botons:hover {
+            background: yellow;
+            color: #000000;
+            box-shadow: 0 0 30px rgb(255, 255, 255), 0 0 60px rgb(70, 68, 71);
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+
+<body>
+    <center><img src="corona.png" alt="corona" width="300px" height="300px"></center>
+    <div class="musi">
+        <button id="playBtn" class="bt">apretame!!!</button>
+        <div id="progreso">
+            <div id="barra"></div>
+        </div>
+        <audio id="musica" src="musicaverde.unknown"></audio>
+    </div>
+    <div class="cg">
+        <div class="cm">
+            <h2>
+                Me gusta stalkear !!he aqui algunas joyitas que encontre!!
+            </h2>
+        </div>
+        <div class="cp">
+            <h3>
+                PD... es una de las pocas personas en este mundo que son maravillosas en todos los aspectos!!
+            </h3>
+            <h3 class="letra">
+                Como ella no hay nadie mas ella es la luz que hay en medio de la oscuridad Jean.
+            </h3>
+        </div>
+    </div>
+    <div class="carro">
+        <div class="carrusel3d">
+            <div class="contenedor3d" id="carrusel3d">
+                <img src="ima1.jpg" alt="">
+                <img src="ima2.jpg" alt="">
+                <img src="ima3.jpg" alt="">
+                <img src="ima4.jpg" alt="">
+                <img src="ima5.jpg" alt="">
+                <img src="ima6.jpg" alt="">
+            </div>
+        </div>
+    </div>
+    <div class="musi">
+        <button id="playBt" class="btn">De mis canciones favoritas que me recuerdan a ti</button>
+        <div id="progres">
+            <div id="bar"></div>
+        </div>
+        <audio id="music" src="musicarojo.mp3"></audio>
+    </div>
+    <div class="cgs">
+        <div class="cms">
+            <h3 class="letr">
+                💫 A veces la vida tiene una forma muy especial de regalarnos personas que llegan sin esperarlo, pero
+                que
+                terminan ocupando un lugar enorme en nuestro corazón 💕Siempre soñé con tener una hermana, alguien con
+                quien
+                reír, compartir secretos, desahogarme y sentirme comprendida… y aunque no llegaste por la sangre, la
+                vida,
+                de manera simbólica, me dio en ti a alguien muy cercana a eso: una hermana del alma 🤍
+                Desde el primer momento que te conocí sentí una conexión diferente, una energía linda y genuina ✨ Poco a
+                poco, entre risas, conversaciones y días de trabajo, fuiste llenando mi vida de cariño, de alegría y de
+                momentos que voy a guardar con mucho amor 🌷
+                Trabajar contigo fue una de las cosas más bonitas que me pasó —no solo por lo que hicimos juntas, sino
+                por
+                lo que compartimos, lo que aprendí de ti y lo que me hiciste sentir 🫶
+                Eres una persona increíble, con una luz propia que alegra todo a tu alrededor 🌻. Gracias por tu apoyo,
+                por
+                escucharme, por tus palabras sinceras, por tus abrazos cuando más los necesitaba y por esas pequeñas
+                cosas
+                que tal vez no notaste, pero que para mí significaron muchísimo 💐.
+                Hoy me toca despedirme de esta etapa para seguir otro camino, enfocado en mis estudios y mis sueños 🎓✨.
+                No
+                te imaginas cuánto me cuesta decir adiós, porque más que dejar un trabajo, dejo a una persona que se
+                volvió
+                parte importante de mi vida de mi día a día... Pero me voy con el corazón lleno de gratitud
+                Porque te llevo conmigo... llevo el cariño, los recuerdos, aunque ya no compartan el mismo espacio
+                estaras
+                ahí...🌙
+                Gracias por ser esa persona tan especial, por haberme acompañado con tanto cariño y por ser ese hermoso
+                símbolo de amistad y cariño fraternal que la vida me regaló 💞.
+                Te quiero muchísimo y te voy a extrañar cada día, y se que cuando volvamos a encontrarnos siempre
+                estaremos
+                con nuevas historias que contarnos 💫.
+                🌷 Nunca olvides lo valiosa que eres, lo mucho que iluminas la vida de los demás, y que aquí tienes a
+                alguien que te guarda con mucho amor en su corazón 🤍
+                💌 Con todo mi cariño, gratitud y un abrazo inmenso:
+                Te quiero como a la hermana que la vida me regaló simbólicamente eres la mejor Jean 🥺💕🌟🫶
+            </h3>
+        </div>
+    </div>
+    <div class="final">
+        <div class="container text-center">
+            <div class="row">
+                <div class="col">
+                    <h3>
+                        Y llegamos al final de este detalle realmente eres una persona maravillosa te agradezco por
+                        compartir con migo todos esos momentos siempre te llevare en mi corzaon... con mucho cariño Milenka tu
+                        "hermana pequeña".
+                    </h3>
+                </div>
+                <div class="col" style="display: flex; justify-content: center; align-items: center;">
+                    <center>
+                        <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                            data-bs-target="#exampleModal" style="background-color: #00fff7; color: white;">
+                            Si llegaste al final presiona aca!!
+                        </button>
+                    </center>
+
+                    <!-- Modal -->
+                    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel"
+                        aria-hidden="true">
+                        <div class="modal-dialog" style="background-color: #000000; color: white;">
+                            <div class="modal-content" style="background-color: #000000; color: white;">
+                                <div class="modal-header">
+                                    <center><h1 class="modal-title fs-5" id="exampleModalLabel" style="font-family: algerian; ">Sorpresa!!!</h1></center>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                        aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <center>Gracias por estar con migo y compartir este tiempo que aunque corto fue
+                                        hermoso pasarlo a tu lado, siempre te llevare en mi corazon...</center>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary"
+                                        data-bs-dismiss="modal">Cerrar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <center>
+                        <a href="../index.html"><button class="botons">Volver uwu</button></a>
+                    </center>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        let angulo = 0;
+        const carrusel3d = document.getElementById("carrusel3d");
+
+        function rotarCarrusel(direccion) {
+            angulo += direccion * 60;
+            carrusel3d.style.transform = `rotateY(${angulo}deg)`;
+        }
+        setInterval(() => rotarCarrusel(1), 4000);
+
+    </script>
+    <script>
+        const musica = document.getElementById("musica");
+        const barra = document.getElementById("barra");
+        const boton = document.getElementById("playBtn");
+        let reproduciendo = false;
+        boton.addEventListener("click", () => {
+            if (!reproduciendo) {
+                musica.play();
+                boton.textContent = "musica♥♥♥";
+            } else {
+                musica.pause();
+                boton.textContent = "poner play?...";
+            }
+            reproduciendo = !reproduciendo;
+        });
+        musica.addEventListener("timeupdate", () => {
+            const progreso = (musica.currentTime / musica.duration) * 100;
+            barra.style.width = progreso + "%";
+        });
+        musica.addEventListener("ended", () => {
+            reproduciendo = false;
+            boton.textContent = "otra ves?";
+            barra.style.width = "0%";
+        });
+    </script>
+    <script>
+        const music = document.getElementById("music");
+        const bar = document.getElementById("bar");
+        const bt = document.getElementById("playBt");
+        let repro = false;
+        bt.addEventListener("click", () => {
+            if (!repro) {
+                music.play();
+                bt.textContent = "play ;)";
+            } else {
+                music.pause();
+                bt.textContent = "pause? ;(...";
+            }
+            repro = !repro;
+        });
+        music.addEventListener("timeupdate", () => {
+            const progreso = (music.currentTime / music.duration) * 100;
+            bar.style.width = progreso + "%";
+        });
+        music.addEventListener("ended", () => {
+            repro = false;
+            bt.textContent = "otra ves?";
+            bar.style.width = "0%";
+        });
+    </script>
+</body>
+
+</html>
